@@ -1,0 +1,1194 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>ParkingForm</class>
+ <widget class="QWidget" name="ParkingForm">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1300</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Smart Parking - Nhóm 7</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QWidget#ParkingForm { background-color: white; }
+QLabel { color: black; font-size: 14px; }
+QLabel#lblSchool { font-size: 14px; font-weight: bold; }
+QLabel#lblProject { font-size: 24px; font-weight: bold; }
+QLabel#lblGroup { font-size: 26px; font-weight: bold; }
+QLabel#lblMember1, QLabel#lblMember2, QLabel#lblMember3, QLabel#lblAdvisor { font-size: 18px; }
+QLabel#lblAdvisor { font-weight: bold; }
+QFrame#lineHeader { color: black; }
+
+/* ---- Thanh kết nối ESP32 ---- */
+QFrame#espStrip { border: 2px solid black; border-radius: 6px; }
+QLabel#lblEspTitle { font-size: 15px; font-weight: bold; }
+QLabel#lblEspWifi { font-size: 14px; }
+QLabel#lblEspStatus { font-size: 15px; font-weight: bold; border: 2px solid black; border-radius: 4px; padding: 6px 14px; }
+
+/* ---- Hàng thẻ thống kê ---- */
+QFrame#cardTotal, QFrame#cardFree, QFrame#cardBusy, QFrame#cardIn, QFrame#cardOut, QFrame#cardRevenue {
+    border: 2px solid black; border-radius: 8px; background-color: white;
+}
+QLabel#lblTotalCap, QLabel#lblFreeCap, QLabel#lblBusyCap, QLabel#lblInCap, QLabel#lblOutCap, QLabel#lblRevenueCap {
+    background-color: black; color: white; font-size: 12px; font-weight: bold; padding: 5px;
+    border-top-left-radius: 5px; border-top-right-radius: 5px;
+    border-bottom-left-radius: 0px; border-bottom-right-radius: 0px;
+}
+QLabel#lblTotalVal, QLabel#lblFreeVal, QLabel#lblBusyVal, QLabel#lblInVal, QLabel#lblOutVal, QLabel#lblRevenueVal {
+    font-size: 30px; font-weight: bold;
+}
+
+/* ---- Thanh tiêu đề đen ---- */
+QLabel#lblSlotBar, QLabel#lblCamTitle, QLabel#lblBarrierBar, QLabel#lblLogBar {
+    background-color: black; color: white; font-weight: bold; padding: 5px 8px;
+}
+QLabel#lblCamView { background-color: black; color: white; border: 2px solid black; }
+QLabel#lblBarrierStatus { font-weight: bold; font-size: 15px; }
+QLabel#lblPriceInfo { font-size: 13px; color: #333333; }
+
+/* ---- Khung biển số nhận được ---- */
+QFrame#plateBox { border: 2px solid black; border-radius: 6px; }
+QLabel#lblPlate { font-size: 22px; font-weight: bold; }
+QLabel#lblResult { font-size: 14px; font-weight: bold; }
+QLabel#lblSource { font-size: 11px; color: #555555; }
+
+QPushButton { background-color: white; color: black; border: 2px solid black; border-radius: 4px; padding: 8px 14px; }
+QPushButton:hover { background-color: #e5e5e5; }
+QPushButton#btnIn, QPushButton#btnConnect { background-color: black; color: white; font-weight: bold; }
+QPushButton#btnIn:hover, QPushButton#btnConnect:hover { background-color: #333333; }
+QPushButton#btnA1, QPushButton#btnA2, QPushButton#btnA3, QPushButton#btnA4 {
+    background-color: white; color: black; border: 2px solid black; font-weight: bold; font-size: 18px;
+}
+
+QLineEdit, QComboBox { background-color: white; color: black; border: 2px solid black; border-radius: 4px; padding: 6px 8px; }
+QComboBox QAbstractItemView { background-color: white; color: black; selection-background-color: black; selection-color: white; }
+
+QPlainTextEdit { background-color: white; color: black; border: 2px solid black; font-size: 12px; }
+
+QTableWidget { background-color: white; color: black; border: 2px solid black; gridline-color: #999999; alternate-background-color: #f0f0f0; }
+QTableWidget::item:selected { background-color: black; color: white; }
+QHeaderView::section { background-color: black; color: white; padding: 6px; border: none; }
+</string>
+  </property>
+  <layout class="QVBoxLayout" name="layoutMain" stretch="0,0,0,0,1">
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <property name="leftMargin">
+    <number>14</number>
+   </property>
+   <property name="topMargin">
+    <number>14</number>
+   </property>
+   <property name="rightMargin">
+    <number>14</number>
+   </property>
+   <property name="bottomMargin">
+    <number>14</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="layoutHeader">
+     <property name="spacing">
+      <number>16</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblLogo">
+       <property name="pixmap">
+        <pixmap>logo.png</pixmap>
+       </property>
+       <property name="scaledContents">
+        <bool>true</bool>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>58</width>
+         <height>85</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>58</width>
+         <height>85</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="layoutHeaderMid">
+       <property name="spacing">
+        <number>2</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblSchool">
+         <property name="text">
+          <string>ĐẠI HỌC BÁCH KHOA HÀ NỘI</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblProject">
+         <property name="text">
+          <string>BÃI ĐỖ XE THÔNG MINH</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="spacerHeader">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="layoutHeaderRight">
+       <property name="spacing">
+        <number>1</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblGroup">
+         <property name="text">
+          <string>NHÓM 7</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblMember1">
+         <property name="text">
+          <string>Nguyễn Doãn Quang Anh</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblMember2">
+         <property name="text">
+          <string>Nguyễn Gia Phong</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblMember3">
+         <property name="text">
+          <string>Nguyễn Thị Huệ</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblAdvisor">
+         <property name="text">
+          <string>GVHD: Nguyễn Xuân Thuận</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QFrame" name="lineHeader">
+     <property name="frameShape">
+      <enum>QFrame::HLine</enum>
+     </property>
+     <property name="lineWidth">
+      <number>2</number>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="espStrip">
+     <layout class="QHBoxLayout" name="layoutEsp">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <property name="leftMargin">
+       <number>10</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>10</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="lblEspTitle">
+        <property name="text">
+         <string>Wi-Fi ESP32</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblEspWifi">
+        <property name="text">
+         <string>SmartParking-ESP32</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnConnect">
+        <property name="text">
+         <string>Kết nối</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>130</width>
+          <height>0</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="spacerEsp">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblEspStatus">
+        <property name="text">
+         <string>Chưa kết nối</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>210</width>
+          <height>0</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="layoutCards" stretch="1,1,1,1,1,1">
+     <property name="spacing">
+      <number>10</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QFrame" name="cardTotal">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>84</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="layout_cardTotal">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>2</number>
+        </property>
+        <property name="topMargin">
+         <number>2</number>
+        </property>
+        <property name="rightMargin">
+         <number>2</number>
+        </property>
+        <property name="bottomMargin">
+         <number>2</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblTotalCap">
+          <property name="text">
+           <string>TỔNG SỐ CHỖ</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblTotalVal">
+          <property name="text">
+           <string>4</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="cardFree">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>84</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="layout_cardFree">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>2</number>
+        </property>
+        <property name="topMargin">
+         <number>2</number>
+        </property>
+        <property name="rightMargin">
+         <number>2</number>
+        </property>
+        <property name="bottomMargin">
+         <number>2</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblFreeCap">
+          <property name="text">
+           <string>CÒN TRỐNG</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblFreeVal">
+          <property name="text">
+           <string>4</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="cardBusy">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>84</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="layout_cardBusy">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>2</number>
+        </property>
+        <property name="topMargin">
+         <number>2</number>
+        </property>
+        <property name="rightMargin">
+         <number>2</number>
+        </property>
+        <property name="bottomMargin">
+         <number>2</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblBusyCap">
+          <property name="text">
+           <string>ĐANG ĐỖ</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblBusyVal">
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="cardIn">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>84</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="layout_cardIn">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>2</number>
+        </property>
+        <property name="topMargin">
+         <number>2</number>
+        </property>
+        <property name="rightMargin">
+         <number>2</number>
+        </property>
+        <property name="bottomMargin">
+         <number>2</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblInCap">
+          <property name="text">
+           <string>XE VÀO HÔM NAY</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblInVal">
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="cardOut">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>84</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="layout_cardOut">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>2</number>
+        </property>
+        <property name="topMargin">
+         <number>2</number>
+        </property>
+        <property name="rightMargin">
+         <number>2</number>
+        </property>
+        <property name="bottomMargin">
+         <number>2</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblOutCap">
+          <property name="text">
+           <string>XE RA HÔM NAY</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblOutVal">
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="cardRevenue">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>84</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="layout_cardRevenue">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>2</number>
+        </property>
+        <property name="topMargin">
+         <number>2</number>
+        </property>
+        <property name="rightMargin">
+         <number>2</number>
+        </property>
+        <property name="bottomMargin">
+         <number>2</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblRevenueCap">
+          <property name="text">
+           <string>DOANH THU HÔM NAY</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblRevenueVal">
+          <property name="text">
+           <string>0đ</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="layoutBody" stretch="1,0">
+     <property name="spacing">
+      <number>14</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <layout class="QVBoxLayout" name="layoutLeft" stretch="0,2,0,0,5">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblSlotBar">
+         <property name="text">
+          <string>SƠ ĐỒ BÃI ĐỖ</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>32</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="layoutSlots">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="btnA1">
+           <property name="text">
+            <string>A1
+Trống</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>80</height>
+            </size>
+           </property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnA2">
+           <property name="text">
+            <string>A2
+Trống</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>80</height>
+            </size>
+           </property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnA3">
+           <property name="text">
+            <string>A3
+Trống</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>80</height>
+            </size>
+           </property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnA4">
+           <property name="text">
+            <string>A4
+Trống</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>80</height>
+            </size>
+           </property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="layoutInput">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QLineEdit" name="txtPlate">
+           <property name="placeholderText">
+            <string>Nhập biển số rồi nhấn Enter (hoặc chờ biển số gửi đến)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="cboType">
+           <item>
+            <property name="text">
+             <string>Ô tô</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Xe máy</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Xe tải</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnIn">
+           <property name="text">
+            <string>XE VÀO</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnOut">
+           <property name="text">
+            <string>XE RA - TÍNH PHÍ</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblPriceInfo">
+         <property name="text">
+          <string>Bảng giá: Ô tô 20.000đ / giờ</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tblParked">
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <property name="showGrid">
+          <bool>true</bool>
+         </property>
+         <property name="columnCount">
+          <number>7</number>
+         </property>
+         <column>
+          <property name="text">
+           <string>STT</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Biển số</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Loại xe</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Vị trí</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Giờ vào</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Giờ ra</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Phí gửi xe</string>
+          </property>
+         </column>
+         <attribute name="horizontalHeaderStretchLastSection">
+          <bool>true</bool>
+         </attribute>
+         <attribute name="verticalHeaderVisible">
+          <bool>false</bool>
+         </attribute>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QWidget" name="sidebar">
+       <layout class="QVBoxLayout" name="layoutSide" stretch="0,4,0,0,0,0,0,1">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblCamTitle">
+          <property name="text">
+           <string>CAMERA</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>32</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblCamView">
+          <property name="text">
+           <string>Chưa bật camera</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>300</width>
+            <height>150</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layoutCamRow">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QPushButton" name="btnCamera">
+            <property name="text">
+             <string>Bật camera</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="plateBox">
+          <layout class="QVBoxLayout" name="layoutPlate">
+           <property name="spacing">
+            <number>2</number>
+           </property>
+           <property name="leftMargin">
+            <number>8</number>
+           </property>
+           <property name="topMargin">
+            <number>8</number>
+           </property>
+           <property name="rightMargin">
+            <number>8</number>
+           </property>
+           <property name="bottomMargin">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="lblPlateCapture">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="toolTip">
+              <string>Ảnh biển số từ camera</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblPlate">
+             <property name="text">
+              <string>Biển số: ---</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblResult">
+             <property name="text">
+              <string>Chưa có xe nào được xử lý</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblSource">
+             <property name="text">
+              <string>Đang chờ biển số gửi đến...</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblBarrierBar">
+          <property name="text">
+           <string>BARRIER</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>32</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layoutBarrierBtns" stretch="3,1,1">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblBarrierStatus">
+            <property name="text">
+             <string>Barrier: Đang đóng</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnOpenBarrier">
+            <property name="text">
+             <string>MỞ</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>36</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCloseBarrier">
+            <property name="text">
+             <string>ĐÓNG</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>36</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblLogBar">
+          <property name="text">
+           <string>NHẬT KÝ</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>32</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="txtLog">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>60</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+       </layout>
+       <property name="minimumSize">
+        <size>
+         <width>380</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>440</width>
+         <height>16777215</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources />
+ <connections />
+</ui>

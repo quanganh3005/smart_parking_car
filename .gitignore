@@ -1,0 +1,10 @@
+/.venv/
+/.vscode/
+__pycache__/
+*.py[cod]
+/parking_car/.pio/
+/parking_car/.vscode/
+/parking_car/compile_commands.json
+/parking_car/include/wifi_config.h
+/giao diện/lich_su_gui_xe.csv
+/SmartParking.zip
